@@ -47,7 +47,7 @@ def row_gaps(attn: torch.Tensor, exclude_first_key: bool = False) -> RowGaps:
           looks at the gap structure of the remaining keys. Ratios among the
           remaining keys are unchanged by renormalisation, so the gaps are exact.
     """
-    a = attn.detach().to(device="cpu", dtype=torch.float64)
+    a = attn.detach().cpu().to(torch.float64)  # move off MPS first: MPS has no float64
     if exclude_first_key:
         a = a[..., 1:]
         a = a / a.sum(dim=-1, keepdim=True).clamp_min(torch.finfo(a.dtype).tiny)
