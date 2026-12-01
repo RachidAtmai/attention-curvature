@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attention-curvature"
+version = "0.1.0"
+description = "Efron statistical curvature of attention mechanisms, in PyTorch"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Rachid Atmai" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1", "numpy", "matplotlib"]
+
+[project.optional-dependencies]
+gpt2 = ["transformers>=4.40"]
+dev = ["pytest", "mpmath"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::FutureWarning"]
